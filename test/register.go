@@ -53,6 +53,7 @@ import (
 	"github.com/keystonedb/sdk-go/test/requirements/status"
 	"github.com/keystonedb/sdk-go/test/requirements/stringset"
 	"github.com/keystonedb/sdk-go/test/requirements/timeseries"
+	"github.com/keystonedb/sdk-go/test/requirements/touch_index"
 	"github.com/keystonedb/sdk-go/test/requirements/translations"
 	"github.com/keystonedb/sdk-go/test/requirements/unique_id"
 	"github.com/keystonedb/sdk-go/test/requirements/watcher"
@@ -69,6 +70,7 @@ func init() {
 	reqs = append(reqs, &feed.Requirement{})
 	reqs = append(reqs, &feed.SummaryRequirement{})
 	reqs = append(reqs, &cru.Requirement{})
+	reqs = append(reqs, &touch_index.Requirement{})
 	reqs = append(reqs, &dynamic_properties.Requirement{})
 	reqs = append(reqs, &dynamic_entity.Requirement{})
 	reqs = append(reqs, &dynamic_record.Requirement{})

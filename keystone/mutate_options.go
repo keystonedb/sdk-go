@@ -187,6 +187,20 @@ func (m backgroundIndex) apply(mutate *proto.MutateRequest) {
 	mutate.Options = append(mutate.Options, proto.MutateRequest_BackgroundIndex)
 }
 
+// TouchIndex writes the entity's index row, updating its modified time, even when
+// the mutation changes no indexed property. Use it when an app sorts or filters the
+// index on _last_update and needs it to follow every mutation.
+func TouchIndex() MutateOption {
+	return touchIndex{}
+}
+
+type touchIndex struct {
+}
+
+func (m touchIndex) apply(mutate *proto.MutateRequest) {
+	mutate.Options = append(mutate.Options, proto.MutateRequest_TouchIndex)
+}
+
 // WithState sets the entity state for the mutation.
 // Only Active, Offline, Corrupt, and Archived states are allowed.
 // Using Invalid or Removed states will panic.

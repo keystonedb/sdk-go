@@ -1104,6 +1104,7 @@ const (
 	MutateRequest_NoOption         MutateRequest_MutateOption = 0
 	MutateRequest_BackgroundIndex  MutateRequest_MutateOption = 1 // Will not wait for indexing to complete before returning
 	MutateRequest_OnConflictIgnore MutateRequest_MutateOption = 2 // On Conflicting Unique IDs, ignore the mutation
+	MutateRequest_TouchIndex       MutateRequest_MutateOption = 3 // Write the index row, updating its modified time, even when the mutation changes no indexed property
 )
 
 // Enum value maps for MutateRequest_MutateOption.
@@ -1112,11 +1113,13 @@ var (
 		0: "NoOption",
 		1: "BackgroundIndex",
 		2: "OnConflictIgnore",
+		3: "TouchIndex",
 	}
 	MutateRequest_MutateOption_value = map[string]int32{
 		"NoOption":         0,
 		"BackgroundIndex":  1,
 		"OnConflictIgnore": 2,
+		"TouchIndex":       3,
 	}
 )
 
@@ -15572,7 +15575,7 @@ const file_keystone_proto_rawDesc = "" +
 	"\rSchemaRequest\x12C\n" +
 	"\rauthorization\x18\x01 \x01(\v2\x1d.kubex.keystone.AuthorizationR\rauthorization\x12.\n" +
 	"\x06schema\x18\x02 \x01(\v2\x16.kubex.keystone.SchemaR\x06schema\x120\n" +
-	"\x05views\x18\x03 \x03(\v2\x1a.kubex.keystone.EntityViewR\x05views\"\xe2\x03\n" +
+	"\x05views\x18\x03 \x03(\v2\x1a.kubex.keystone.EntityViewR\x05views\"\xf2\x03\n" +
 	"\rMutateRequest\x12C\n" +
 	"\rauthorization\x18\x01 \x01(\v2\x1d.kubex.keystone.AuthorizationR\rauthorization\x12\x1b\n" +
 	"\tentity_id\x18\x03 \x01(\tR\bentityId\x12+\n" +
@@ -15580,11 +15583,13 @@ const file_keystone_proto_rawDesc = "" +
 	"\bmutation\x18\x05 \x01(\v2\x18.kubex.keystone.MutationR\bmutation\x12G\n" +
 	" conflict_unique_property_acquire\x18\x06 \x03(\tR\x1dconflictUniquePropertyAcquire\x12D\n" +
 	"\aoptions\x18\b \x03(\x0e2*.kubex.keystone.MutateRequest.MutateOptionR\aoptions\x124\n" +
-	"\x05where\x18\t \x03(\v2\x1e.kubex.keystone.PropertyFilterR\x05where\"G\n" +
+	"\x05where\x18\t \x03(\v2\x1e.kubex.keystone.PropertyFilterR\x05where\"W\n" +
 	"\fMutateOption\x12\f\n" +
 	"\bNoOption\x10\x00\x12\x13\n" +
 	"\x0fBackgroundIndex\x10\x01\x12\x14\n" +
-	"\x10OnConflictIgnore\x10\x02\"\xa6\x01\n" +
+	"\x10OnConflictIgnore\x10\x02\x12\x0e\n" +
+	"\n" +
+	"TouchIndex\x10\x03\"\xa6\x01\n" +
 	"\x15SnapshotReportRequest\x12C\n" +
 	"\rauthorization\x18\x01 \x01(\v2\x1d.kubex.keystone.AuthorizationR\rauthorization\x12\x1b\n" +
 	"\tentity_id\x18\x03 \x01(\tR\bentityId\x12+\n" +

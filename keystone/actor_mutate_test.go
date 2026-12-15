@@ -1,6 +1,7 @@
 package keystone
 
 import (
+	"slices"
 	"testing"
 	"time"
 
@@ -379,6 +380,15 @@ func TestBackgroundIndex(t *testing.T) {
 	}
 }
 
+func TestTouchIndex(t *testing.T) {
+	req := &proto.MutateRequest{Mutation: &proto.Mutation{}}
+	TouchIndex().apply(req)
+
+	if len(req.Options) != 1 || req.Options[0] != proto.MutateRequest_TouchIndex {
+		t.Errorf("Expected only the TouchIndex option, got %v", req.Options)
+	}
+}
+
 func TestMultipleMutateOptions(t *testing.T) {
 	comment := WithMutationComment("update user")
 	bgIndex := BackgroundIndex()
@@ -394,31 +404,24 @@ func TestMultipleMutateOptions(t *testing.T) {
 
 	comment.apply(req)
 	bgIndex.apply(req)
+	TouchIndex().apply(req)
 	onConflict.apply(req)
 
 	if req.Mutation.Comment != "update user" {
 		t.Errorf("Expected comment 'update user', got '%s'", req.Mutation.Comment)
 	}
-	if len(req.Options) != 2 {
-		t.Errorf("Expected 2 options, got %d", len(req.Options))
+	want := []proto.MutateRequest_MutateOption{
+		proto.MutateRequest_BackgroundIndex,
+		proto.MutateRequest_TouchIndex,
+		proto.MutateRequest_OnConflictIgnore,
 	}
-
-	hasBackgroundIndex := false
-	hasOnConflictIgnore := false
-	for _, opt := range req.Options {
-		if opt == proto.MutateRequest_BackgroundIndex {
-			hasBackgroundIndex = true
+	if len(req.Options) != len(want) {
+		t.Errorf("Expected %d options, got %d", len(want), len(req.Options))
+	}
+	for _, opt := range want {
+		if !slices.Contains(req.Options, opt) {
+			t.Errorf("Expected %v option to be present", opt)
 		}
-		if opt == proto.MutateRequest_OnConflictIgnore {
-			hasOnConflictIgnore = true
-		}
-	}
-
-	if !hasBackgroundIndex {
-		t.Error("Expected BackgroundIndex option to be present")
-	}
-	if !hasOnConflictIgnore {
-		t.Error("Expected OnConflictIgnore option to be present")
 	}
 }
 
@@ -500,6 +503,7 @@ func TestMutationOptionImplementsInterface(t *testing.T) {
 	var _ MutateOption = WithPiiToken("token")
 	var _ MutateOption = WithPiiReference("vendor", "app", "key")
 	var _ MutateOption = BackgroundIndex()
+	var _ MutateOption = TouchIndex()
 }
 
 func TestMutatePropertiesImplementsWatcherPrepare(t *testing.T) {
