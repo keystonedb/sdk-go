@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/keystonedb/sdk-go/proto"
@@ -164,7 +165,7 @@ func UploadError(resp *http.Response, err error) error {
 		if readErr != nil {
 			return readErr
 		}
-		return errors.New("upload failed, status code: " + string(rune(resp.StatusCode)) + " body: " + string(bdy))
+		return errors.New("upload failed, status code: " + strconv.Itoa(resp.StatusCode) + " body: " + string(bdy))
 	}
 	return nil
 }

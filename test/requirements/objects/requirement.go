@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"strconv"
 	"time"
 
 	"github.com/keystonedb/sdk-go/keystone"
@@ -70,7 +71,7 @@ func (d *Requirement) upload(actor *keystone.Actor) requirements.TestResult {
 				createErr = err
 			} else {
 				if resp.StatusCode != 200 {
-					createErr = errors.New("upload failed, status code: " + string(rune(resp.StatusCode)))
+					createErr = errors.New("upload failed, status code: " + strconv.Itoa(resp.StatusCode))
 					bdy, _ := io.ReadAll(resp.Body)
 					fmt.Println(string(bdy))
 				}
@@ -88,7 +89,7 @@ func (d *Requirement) upload(actor *keystone.Actor) requirements.TestResult {
 				createErr = err
 			} else {
 				if resp.StatusCode != 200 {
-					createErr = errors.New("upload failed, status code: " + string(rune(resp.StatusCode)))
+					createErr = errors.New("upload failed, status code: " + strconv.Itoa(resp.StatusCode))
 					bdy, _ := io.ReadAll(resp.Body)
 					fmt.Println(string(bdy))
 				}
